@@ -33,6 +33,40 @@ for rep in representadas:
             "multiplo": random.choice([1, 1, 6, 12]),
         })
 
+clientes = [
+    {
+        "id": 1,
+        "nome": "Loja Exemplo Materiais",
+        "usuario": "loja1",
+        "senha": "demo123",
+        "liberacoes": [
+            {"representada_id": 1, "desconto": 10},
+            {"representada_id": 2, "desconto": 5},
+        ],
+    },
+    {
+        "id": 2,
+        "nome": "Casa Modelo Construção",
+        "usuario": "loja2",
+        "senha": "demo123",
+        "liberacoes": [
+            {"representada_id": 2, "desconto": 12},
+            {"representada_id": 3, "desconto": 8},
+        ],
+    },
+    {
+        "id": 3,
+        "nome": "Depósito Fictício Ltda",
+        "usuario": "loja3",
+        "senha": "demo123",
+        "liberacoes": [
+            {"representada_id": 1, "desconto": 15},
+            {"representada_id": 2, "desconto": 15},
+            {"representada_id": 3, "desconto": 15},
+        ],
+    },
+]
+
 PASTA_DADOS.mkdir(exist_ok=True)
 
 def gravar(nome_arquivo, dados):
@@ -42,3 +76,4 @@ def gravar(nome_arquivo, dados):
 
 gravar("representadas.json", representadas)
 gravar("produtos.json", produtos)
+gravar("clientes.json", clientes)
