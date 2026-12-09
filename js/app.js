@@ -6,6 +6,7 @@ let marcaAtual = null;
 const carrinhos = {};
 
 const formatarReais = valor => valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const formatarPercentual = valor => valor.toLocaleString("pt-BR") + "%";
 
 function entrar(evento) {
   evento.preventDefault();
@@ -65,6 +66,7 @@ function mostrarRepresentadas() {
 
 function mostrarProdutos(rep) {
   marcaAtual = rep;
+  document.getElementById("aviso-envio").hidden = true;
   const desconto = descontoDa(rep.id);
   document.getElementById("titulo-produtos").textContent = "Produtos " + rep.nome;
   const corpo = document.getElementById("corpo-produtos");
@@ -73,7 +75,7 @@ function mostrarProdutos(rep) {
     .filter(p => p.representada_id === rep.id)
     .forEach(p => {
       const linha = document.createElement("tr");
-      linha.innerHTML = `<td>${p.codigo}</td><td>${p.nome}</td><td>${formatarReais(p.preco_tabela)}</td><td>${desconto}%</td><td><strong>${formatarReais(precoCliente(p))}</strong></td><td>${p.ipi}%</td><td>${p.multiplo}</td><td></td>`;
+      linha.innerHTML = `<td>${p.codigo}</td><td>${p.nome}</td><td>${formatarReais(p.preco_tabela)}</td><td>${formatarPercentual(desconto)}</td><td><strong>${formatarReais(precoCliente(p))}</strong></td><td>${formatarPercentual(p.ipi)}</td><td>${p.multiplo}</td><td></td>`;
       const campo = document.createElement("input");
       campo.type = "number";
       campo.min = p.multiplo;
@@ -96,6 +98,7 @@ function adicionar(p, campo) {
   const carrinho = carrinhos[p.representada_id] ||= {};
   carrinho[p.codigo] = (carrinho[p.codigo] || 0) + quantidade;
   campo.value = "";
+  document.getElementById("aviso-envio").hidden = true;
   mostrarCarrinho();
 }
 
@@ -114,7 +117,7 @@ function mostrarCarrinho() {
     const subtotal = precoComImpostos(p) * quantidade;
     total += subtotal;
     const linha = document.createElement("tr");
-    linha.innerHTML = `<td>${p.nome}</td><td>${quantidade}</td><td>${formatarReais(precoCliente(p))}</td><td>${p.ipi}%</td><td>${p.st}%</td><td>${formatarReais(precoComImpostos(p))}</td><td>${formatarReais(subtotal)}</td><td></td>`;
+    linha.innerHTML = `<td>${p.nome}</td><td>${quantidade}</td><td>${formatarReais(precoCliente(p))}</td><td>${formatarPercentual(p.ipi)}</td><td>${formatarPercentual(p.st)}</td><td>${formatarReais(precoComImpostos(p))}</td><td>${formatarReais(subtotal)}</td><td></td>`;
     const botao = document.createElement("button");
     botao.textContent = "Remover";
     botao.addEventListener("click", () => remover(codigo));
@@ -125,8 +128,17 @@ function mostrarCarrinho() {
   document.getElementById("secao-carrinho").hidden = Object.keys(carrinho).length === 0;
 }
 
+function enviar() {
+  carrinhos[marcaAtual.id] = {};
+  mostrarCarrinho();
+  const aviso = document.getElementById("aviso-envio");
+  aviso.textContent = `Orçamento de ${marcaAtual.nome} enviado ao representante.`;
+  aviso.hidden = false;
+}
+
 document.getElementById("form-login").addEventListener("submit", entrar);
 document.getElementById("botao-sair").addEventListener("click", sair);
+document.getElementById("botao-enviar").addEventListener("click", enviar);
 
 Promise.all([
   fetch("dados/representadas.json").then(r => r.json()),

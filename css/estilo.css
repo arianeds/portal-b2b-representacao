@@ -91,3 +91,20 @@ td button {
   text-align: right;
   font-size: 20px;
 }
+
+.acoes {
+  text-align: right;
+}
+
+#botao-enviar {
+  font-size: 18px;
+  padding: 12px 20px;
+}
+
+#aviso-envio {
+  background: #e6f4ef;
+  color: #00875F;
+  padding: 16px;
+  border-radius: 8px;
+  font-weight: bold;
+}
