@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "nome": "Alfa Ferragens",
+    "cor": "#00875F"
+  },
+  {
+    "id": 2,
+    "nome": "Beta Porcelanato",
+    "cor": "#1F6FEB"
+  },
+  {
+    "id": 3,
+    "nome": "Gama Fechaduras",
+    "cor": "#D97706"
+  }
+]
