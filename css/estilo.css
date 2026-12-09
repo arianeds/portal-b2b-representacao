@@ -76,3 +76,18 @@ button {
   justify-content: space-between;
   align-items: center;
 }
+
+.campo-qtd {
+  width: 80px;
+  margin-right: 6px;
+}
+
+td button {
+  padding: 6px 10px;
+  font-size: 14px;
+}
+
+.total {
+  text-align: right;
+  font-size: 20px;
+}

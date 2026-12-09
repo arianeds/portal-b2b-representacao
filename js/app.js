@@ -2,6 +2,8 @@ let representadas = [];
 let produtos = [];
 let clientes = [];
 let clienteAtual = null;
+let marcaAtual = null;
+const carrinhos = {};
 
 const formatarReais = valor => valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
@@ -35,6 +37,18 @@ function descontoDa(repId) {
   return clienteAtual.liberacoes.find(l => l.representada_id === repId).desconto;
 }
 
+function precoCliente(p) {
+  return p.preco_tabela * (1 - descontoDa(p.representada_id) / 100);
+}
+
+function precoComImpostos(p) {
+  return precoCliente(p) * (1 + p.ipi / 100) * (1 + p.st / 100);
+}
+
+function ajustarAoMultiplo(quantidade, multiplo) {
+  return Math.ceil(quantidade / multiplo) * multiplo;
+}
+
 function mostrarRepresentadas() {
   const lista = document.getElementById("lista-representadas");
   lista.innerHTML = "";
@@ -42,7 +56,7 @@ function mostrarRepresentadas() {
     .filter(rep => clienteAtual.liberacoes.some(l => l.representada_id === rep.id))
     .forEach(rep => {
       const item = document.createElement("li");
-            item.textContent = rep.nome;
+      item.textContent = rep.nome;
       item.style.color = rep.cor;
       item.addEventListener("click", () => mostrarProdutos(rep));
       lista.appendChild(item);
@@ -50,6 +64,7 @@ function mostrarRepresentadas() {
 }
 
 function mostrarProdutos(rep) {
+  marcaAtual = rep;
   const desconto = descontoDa(rep.id);
   document.getElementById("titulo-produtos").textContent = "Produtos " + rep.nome;
   const corpo = document.getElementById("corpo-produtos");
@@ -57,12 +72,57 @@ function mostrarProdutos(rep) {
   produtos
     .filter(p => p.representada_id === rep.id)
     .forEach(p => {
-      const seuPreco = p.preco_tabela * (1 - desconto / 100);
       const linha = document.createElement("tr");
-      linha.innerHTML = `<td>${p.codigo}</td><td>${p.nome}</td><td>${formatarReais(p.preco_tabela)}</td><td>${desconto}%</td><td><strong>${formatarReais(seuPreco)}</strong></td><td>${p.ipi}%</td><td>${p.multiplo}</td>`;
+      linha.innerHTML = `<td>${p.codigo}</td><td>${p.nome}</td><td>${formatarReais(p.preco_tabela)}</td><td>${desconto}%</td><td><strong>${formatarReais(precoCliente(p))}</strong></td><td>${p.ipi}%</td><td>${p.multiplo}</td><td></td>`;
+      const campo = document.createElement("input");
+      campo.type = "number";
+      campo.min = p.multiplo;
+      campo.step = p.multiplo;
+      campo.className = "campo-qtd";
+      const botao = document.createElement("button");
+      botao.textContent = "Adicionar";
+      botao.addEventListener("click", () => adicionar(p, campo));
+      linha.lastElementChild.append(campo, botao);
       corpo.appendChild(linha);
     });
   document.getElementById("secao-produtos").hidden = false;
+  mostrarCarrinho();
+}
+
+function adicionar(p, campo) {
+  const digitado = Number(campo.value);
+  if (!digitado || digitado <= 0) return;
+  const quantidade = ajustarAoMultiplo(digitado, p.multiplo);
+  const carrinho = carrinhos[p.representada_id] ||= {};
+  carrinho[p.codigo] = (carrinho[p.codigo] || 0) + quantidade;
+  campo.value = "";
+  mostrarCarrinho();
+}
+
+function remover(codigo) {
+  delete carrinhos[marcaAtual.id][codigo];
+  mostrarCarrinho();
+}
+
+function mostrarCarrinho() {
+  const carrinho = carrinhos[marcaAtual.id] || {};
+  const corpo = document.getElementById("corpo-carrinho");
+  corpo.innerHTML = "";
+  let total = 0;
+  Object.entries(carrinho).forEach(([codigo, quantidade]) => {
+    const p = produtos.find(x => x.codigo === codigo);
+    const subtotal = precoComImpostos(p) * quantidade;
+    total += subtotal;
+    const linha = document.createElement("tr");
+    linha.innerHTML = `<td>${p.nome}</td><td>${quantidade}</td><td>${formatarReais(precoCliente(p))}</td><td>${p.ipi}%</td><td>${p.st}%</td><td>${formatarReais(precoComImpostos(p))}</td><td>${formatarReais(subtotal)}</td><td></td>`;
+    const botao = document.createElement("button");
+    botao.textContent = "Remover";
+    botao.addEventListener("click", () => remover(codigo));
+    linha.lastElementChild.appendChild(botao);
+    corpo.appendChild(linha);
+  });
+  document.getElementById("total-carrinho").textContent = formatarReais(total);
+  document.getElementById("secao-carrinho").hidden = Object.keys(carrinho).length === 0;
 }
 
 document.getElementById("form-login").addEventListener("submit", entrar);

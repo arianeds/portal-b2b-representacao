@@ -32,10 +32,21 @@
       <h2 id="titulo-produtos"></h2>
       <table>
         <thead>
-          <tr><th>Código</th><th>Produto</th><th>Preço tabela</th><th>Desconto</th><th>Seu preço</th><th>IPI</th><th>Múltiplo</th></tr>
+          <tr><th>Código</th><th>Produto</th><th>Preço tabela</th><th>Desconto</th><th>Seu preço</th><th>IPI</th><th>Múltiplo</th><th>Quantidade</th></tr>
         </thead>
         <tbody id="corpo-produtos"></tbody>
       </table>
+    </section>
+
+    <section id="secao-carrinho" hidden>
+      <h2>Seu orçamento</h2>
+      <table>
+        <thead>
+          <tr><th>Produto</th><th>Qtd</th><th>Seu preço</th><th>IPI</th><th>ST</th><th>Preço c/ impostos</th><th>Subtotal</th><th></th></tr>
+        </thead>
+        <tbody id="corpo-carrinho"></tbody>
+      </table>
+      <p class="total">Total: <strong id="total-carrinho"></strong></p>
     </section>
   </section>
 
