@@ -512,3 +512,15 @@ td button {
   height: 100%;
   object-fit: cover;
 }
+
+.barra-topo {
+  border-bottom: 1px solid #ffffff;
+}
+
+.marca {
+  border: 1px solid #ffffff;
+}
+
+.marca.selecionada {
+  border: 2px solid #38bdf8;
+}
