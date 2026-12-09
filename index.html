@@ -13,18 +13,16 @@
   <h2>Representadas</h2>
   <ul id="lista-representadas"></ul>
 
-  <script>
-    fetch("dados/representadas.json")
-      .then(resposta => resposta.json())
-      .then(representadas => {
-        const lista = document.getElementById("lista-representadas");
-        representadas.forEach(rep => {
-          const item = document.createElement("li");
-          item.textContent = rep.nome;
-          item.style.color = rep.cor;
-          lista.appendChild(item);
-        });
-      });
-  </script>
+  <section id="secao-produtos" hidden>
+    <h2 id="titulo-produtos"></h2>
+    <table>
+      <thead>
+        <tr><th>Código</th><th>Produto</th><th>Preço tabela</th><th>IPI</th><th>Múltiplo</th></tr>
+      </thead>
+      <tbody id="corpo-produtos"></tbody>
+    </table>
+  </section>
+
+  <script src="js/app.js"></script>
 </body>
 </html>
