@@ -7,20 +7,36 @@
   <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
-  <h1>Faça seu orçamento</h1>
-  <p>Portal de demonstração. Todos os dados são fictícios.</p>
+  <section id="tela-login">
+    <h1>Faça seu orçamento</h1>
+    <p>Portal de demonstração. Todos os dados são fictícios.</p>
+    <form id="form-login">
+      <input id="usuario" placeholder="Usuário" autocomplete="off">
+      <input id="senha" type="password" placeholder="Senha">
+      <button type="submit">Entrar</button>
+      <p id="erro-login"></p>
+      <small>Teste com: loja1 / demo123</small>
+    </form>
+  </section>
 
-  <h2>Representadas</h2>
-  <ul id="lista-representadas"></ul>
+  <section id="tela-portal" hidden>
+    <div class="topo">
+      <h1>Olá, <span id="nome-cliente"></span></h1>
+      <button id="botao-sair">Sair</button>
+    </div>
 
-  <section id="secao-produtos" hidden>
-    <h2 id="titulo-produtos"></h2>
-    <table>
-      <thead>
-        <tr><th>Código</th><th>Produto</th><th>Preço tabela</th><th>IPI</th><th>Múltiplo</th></tr>
-      </thead>
-      <tbody id="corpo-produtos"></tbody>
-    </table>
+    <h2>Suas representadas</h2>
+    <ul id="lista-representadas"></ul>
+
+    <section id="secao-produtos" hidden>
+      <h2 id="titulo-produtos"></h2>
+      <table>
+        <thead>
+          <tr><th>Código</th><th>Produto</th><th>Preço tabela</th><th>Desconto</th><th>Seu preço</th><th>IPI</th><th>Múltiplo</th></tr>
+        </thead>
+        <tbody id="corpo-produtos"></tbody>
+      </table>
+    </section>
   </section>
 
   <script src="js/app.js"></script>
