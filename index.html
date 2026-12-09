@@ -8,5 +8,22 @@
 <body>
   <h1>Faça seu orçamento</h1>
   <p>Portal de demonstração. Todos os dados são fictícios.</p>
+
+  <h2>Representadas</h2>
+  <ul id="lista-representadas"></ul>
+
+  <script>
+    fetch("dados/representadas.json")
+      .then(resposta => resposta.json())
+      .then(representadas => {
+        const lista = document.getElementById("lista-representadas");
+        representadas.forEach(rep => {
+          const item = document.createElement("li");
+          item.textContent = rep.nome;
+          item.style.color = rep.cor;
+          lista.appendChild(item);
+        });
+      });
+  </script>
 </body>
 </html>
