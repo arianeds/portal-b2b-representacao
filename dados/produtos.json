@@ -1,0 +1,164 @@
+[
+  {
+    "codigo": "1001",
+    "representada_id": 1,
+    "nome": "Dobradiça 3\"",
+    "preco_tabela": 257.57,
+    "ipi": 0,
+    "st": 7.8,
+    "multiplo": 6
+  },
+  {
+    "codigo": "1002",
+    "representada_id": 1,
+    "nome": "Puxador Alumínio",
+    "preco_tabela": 101.73,
+    "ipi": 5,
+    "st": 7.8,
+    "multiplo": 1
+  },
+  {
+    "codigo": "1003",
+    "representada_id": 1,
+    "nome": "Parafuso Sextavado",
+    "preco_tabela": 272.3,
+    "ipi": 0,
+    "st": 7.8,
+    "multiplo": 12
+  },
+  {
+    "codigo": "1004",
+    "representada_id": 1,
+    "nome": "Cantoneira Reforçada",
+    "preco_tabela": 17.55,
+    "ipi": 0,
+    "st": 0,
+    "multiplo": 1
+  },
+  {
+    "codigo": "1005",
+    "representada_id": 1,
+    "nome": "Trinco Fio Redondo",
+    "preco_tabela": 204.62,
+    "ipi": 0,
+    "st": 7.8,
+    "multiplo": 1
+  },
+  {
+    "codigo": "1006",
+    "representada_id": 1,
+    "nome": "Corrente Galvanizada",
+    "preco_tabela": 287.83,
+    "ipi": 10,
+    "st": 0,
+    "multiplo": 12
+  },
+  {
+    "codigo": "1007",
+    "representada_id": 2,
+    "nome": "Porcelanato Polido 60x60",
+    "preco_tabela": 237.76,
+    "ipi": 0,
+    "st": 0,
+    "multiplo": 12
+  },
+  {
+    "codigo": "1008",
+    "representada_id": 2,
+    "nome": "Porcelanato Acetinado 80x80",
+    "preco_tabela": 139.4,
+    "ipi": 5,
+    "st": 0,
+    "multiplo": 6
+  },
+  {
+    "codigo": "1009",
+    "representada_id": 2,
+    "nome": "Rodapé Cerâmico",
+    "preco_tabela": 45.37,
+    "ipi": 10,
+    "st": 0,
+    "multiplo": 6
+  },
+  {
+    "codigo": "1010",
+    "representada_id": 2,
+    "nome": "Revestimento Parede 30x60",
+    "preco_tabela": 339.76,
+    "ipi": 6.5,
+    "st": 0,
+    "multiplo": 12
+  },
+  {
+    "codigo": "1011",
+    "representada_id": 2,
+    "nome": "Porcelanato Madeira 20x120",
+    "preco_tabela": 216.81,
+    "ipi": 10,
+    "st": 0,
+    "multiplo": 6
+  },
+  {
+    "codigo": "1012",
+    "representada_id": 2,
+    "nome": "Argamassa AC-III",
+    "preco_tabela": 332.61,
+    "ipi": 6.5,
+    "st": 7.8,
+    "multiplo": 1
+  },
+  {
+    "codigo": "1013",
+    "representada_id": 3,
+    "nome": "Fechadura Externa",
+    "preco_tabela": 283.31,
+    "ipi": 0,
+    "st": 7.8,
+    "multiplo": 1
+  },
+  {
+    "codigo": "1014",
+    "representada_id": 3,
+    "nome": "Fechadura Banheiro",
+    "preco_tabela": 310.36,
+    "ipi": 0,
+    "st": 0,
+    "multiplo": 1
+  },
+  {
+    "codigo": "1015",
+    "representada_id": 3,
+    "nome": "Cadeado 40mm",
+    "preco_tabela": 155.15,
+    "ipi": 10,
+    "st": 7.8,
+    "multiplo": 6
+  },
+  {
+    "codigo": "1016",
+    "representada_id": 3,
+    "nome": "Fechadura Digital",
+    "preco_tabela": 69.25,
+    "ipi": 6.5,
+    "st": 0,
+    "multiplo": 6
+  },
+  {
+    "codigo": "1017",
+    "representada_id": 3,
+    "nome": "Cilindro Reforçado",
+    "preco_tabela": 282.22,
+    "ipi": 0,
+    "st": 7.8,
+    "multiplo": 1
+  },
+  {
+    "codigo": "1018",
+    "representada_id": 3,
+    "nome": "Tetra Chave Avulsa",
+    "preco_tabela": 215.99,
+    "ipi": 5,
+    "st": 0,
+    "multiplo": 12
+  }
+]
