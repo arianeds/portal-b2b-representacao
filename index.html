@@ -3,56 +3,96 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portal B2B</title>
+  <title>Portal B2B | Mazzorana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
   <section id="tela-login">
-    <h1>Faça seu orçamento</h1>
-    <p>Portal de demonstração. Todos os dados são fictícios.</p>
-    <form id="form-login">
-      <input id="usuario" placeholder="Usuário" autocomplete="off">
-      <input id="senha" type="password" placeholder="Senha">
-      <button type="submit">Entrar</button>
-      <p id="erro-login"></p>
-      <small>Teste com: loja1 / demo123</small>
-    </form>
+    <div class="login-conteudo">
+      <div class="login-apresentacao">
+        <img src="img/logo-mazzorana.png" alt="Mazzorana Tecnologia e Dados" class="logo">
+        <h1>Seus orçamentos,<br><span>sempre à mão.</span></h1>
+        <p>Consulte produtos e preços de todas as suas representadas e monte orçamentos em um só lugar.</p>
+        <ul class="vantagens">
+          <li><span class="icone"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>Preços com o seu desconto</li>
+          <li><span class="icone"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l10 5-10 5L2 7z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>Orçamento separado por marca</li>
+          <li><span class="icone"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></span>Acesse do celular ou do computador</li>
+        </ul>
+      </div>
+
+      <div class="cartao-login">
+        <h2>Entrar</h2>
+        <p class="subtitulo">Use o usuário e a senha que você recebeu.</p>
+        <form id="form-login">
+          <label for="usuario">Usuário</label>
+          <div class="campo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+            <input id="usuario" placeholder="seu usuário" autocomplete="off">
+          </div>
+          <label for="senha">Senha</label>
+          <div class="campo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <input id="senha" type="password" placeholder="Sua senha">
+            <button type="button" id="botao-olho" aria-label="Mostrar senha"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+          <button type="submit" class="botao-entrar">Entrar →</button>
+          <p id="erro-login"></p>
+        </form>
+        <p class="rodape-login">Esqueceu a senha? Fale com a <a href="#">Mazzorana Tecnologia</a></p>
+        <p class="dica">Demonstração: loja1 / demo123</p>
+      </div>
+    </div>
   </section>
 
   <section id="tela-portal" hidden>
-    <div class="topo">
-      <h1>Olá, <span id="nome-cliente"></span></h1>
-      <button id="botao-sair">Sair</button>
-    </div>
-
-    <h2>Suas representadas</h2>
-    <ul id="lista-representadas"></ul>
-
-    <section id="secao-produtos" hidden>
-      <h2 id="titulo-produtos"></h2>
-      <table>
-        <thead>
-          <tr><th>Código</th><th>Produto</th><th>Preço tabela</th><th>Desconto</th><th>Seu preço</th><th>IPI</th><th>Múltiplo</th><th>Quantidade</th></tr>
-        </thead>
-        <tbody id="corpo-produtos"></tbody>
-      </table>
-    </section>
-
-    <p id="aviso-envio" hidden></p>
-
-    <section id="secao-carrinho" hidden>
-      <h2>Seu orçamento</h2>
-      <table>
-        <thead>
-          <tr><th>Produto</th><th>Qtd</th><th>Seu preço</th><th>IPI</th><th>ST</th><th>Preço c/ impostos</th><th>Subtotal</th><th></th></tr>
-        </thead>
-        <tbody id="corpo-carrinho"></tbody>
-      </table>
-      <p class="total">Total: <strong id="total-carrinho"></strong></p>
-      <div class="acoes">
-        <button id="botao-enviar">Enviar orçamento</button>
+    <header class="barra-topo">
+      <div class="topo-esquerda">
+        <img src="img/logo-mazzorana.png" alt="Mazzorana" class="logo-topo">
+        <div class="separador"></div>
+        <div class="cliente">
+          <div class="avatar" id="iniciais-cliente"></div>
+          <div>
+            <div class="rotulo">Cliente</div>
+            <div class="nome" id="nome-cliente"></div>
+          </div>
+        </div>
       </div>
-    </section>
+      <div class="topo-direita">
+        <button id="botao-orcamentos" class="botao-orcamentos">Orçamentos <span id="contador-orcamento">0</span></button>
+        <button id="botao-sair" class="botao-sair">Sair</button>
+      </div>
+    </header>
+
+    <main class="conteudo">
+      <ul id="lista-representadas"></ul>
+
+      <section id="secao-produtos" hidden>
+        <div class="busca">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <input id="campo-busca" placeholder="Buscar por código ou descrição" autocomplete="off">
+        </div>
+        <p id="contagem-produtos" class="contagem"></p>
+        <div id="grade-produtos"></div>
+      </section>
+
+      <p id="aviso-envio" hidden></p>
+
+      <section id="secao-carrinho" hidden>
+        <h2>Seu orçamento</h2>
+        <table>
+          <thead>
+            <tr><th>Produto</th><th>Qtd</th><th>Seu preço</th><th>IPI</th><th>ST</th><th>Preço c/ impostos</th><th>Subtotal</th><th></th></tr>
+          </thead>
+          <tbody id="corpo-carrinho"></tbody>
+        </table>
+        <p class="total">Total: <strong id="total-carrinho"></strong></p>
+        <div class="acoes">
+          <button id="botao-enviar">Enviar orçamento</button>
+        </div>
+      </section>
+    </main>
   </section>
 
   <script src="js/app.js"></script>

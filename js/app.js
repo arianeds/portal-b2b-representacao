@@ -8,6 +8,8 @@ const carrinhos = {};
 const formatarReais = valor => valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const formatarPercentual = valor => valor.toLocaleString("pt-BR") + "%";
 
+const iconeCaixa = `<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5"/><path d="M12 12v9"/><path d="M12 12L4 7.5"/></svg>`;
+
 function entrar(evento) {
   evento.preventDefault();
   const usuario = document.getElementById("usuario").value.trim();
@@ -26,7 +28,14 @@ function abrirPortal(cliente) {
   document.getElementById("tela-login").hidden = true;
   document.getElementById("tela-portal").hidden = false;
   document.getElementById("nome-cliente").textContent = cliente.nome;
+  document.getElementById("iniciais-cliente").textContent = cliente.nome
+    .split(" ")
+    .slice(0, 2)
+    .map(parte => parte[0])
+    .join("")
+    .toUpperCase();
   mostrarRepresentadas();
+  atualizarContador();
 }
 
 function sair() {
@@ -57,8 +66,9 @@ function mostrarRepresentadas() {
     .filter(rep => clienteAtual.liberacoes.some(l => l.representada_id === rep.id))
     .forEach(rep => {
       const item = document.createElement("li");
-      item.textContent = rep.nome;
-      item.style.color = rep.cor;
+      item.className = "marca";
+      item.dataset.id = rep.id;
+      item.innerHTML = `<div class="sigla" style="color:${rep.cor}">${rep.nome.split(" ")[0].toUpperCase()}</div><div class="nome-marca">${rep.nome}</div>`;
       item.addEventListener("click", () => mostrarProdutos(rep));
       lista.appendChild(item);
     });
@@ -66,29 +76,48 @@ function mostrarRepresentadas() {
 
 function mostrarProdutos(rep) {
   marcaAtual = rep;
+  document.querySelectorAll(".marca").forEach(item => {
+    item.classList.toggle("selecionada", Number(item.dataset.id) === rep.id);
+  });
   document.getElementById("aviso-envio").hidden = true;
-  const desconto = descontoDa(rep.id);
-  document.getElementById("titulo-produtos").textContent = "Produtos " + rep.nome;
-  const corpo = document.getElementById("corpo-produtos");
-  corpo.innerHTML = "";
-  produtos
-    .filter(p => p.representada_id === rep.id)
-    .forEach(p => {
-      const linha = document.createElement("tr");
-      linha.innerHTML = `<td>${p.codigo}</td><td>${p.nome}</td><td>${formatarReais(p.preco_tabela)}</td><td>${formatarPercentual(desconto)}</td><td><strong>${formatarReais(precoCliente(p))}</strong></td><td>${formatarPercentual(p.ipi)}</td><td>${p.multiplo}</td><td></td>`;
-      const campo = document.createElement("input");
-      campo.type = "number";
-      campo.min = p.multiplo;
-      campo.step = p.multiplo;
-      campo.className = "campo-qtd";
-      const botao = document.createElement("button");
-      botao.textContent = "Adicionar";
-      botao.addEventListener("click", () => adicionar(p, campo));
-      linha.lastElementChild.append(campo, botao);
-      corpo.appendChild(linha);
-    });
+  document.getElementById("campo-busca").value = "";
   document.getElementById("secao-produtos").hidden = false;
+  desenharProdutos();
   mostrarCarrinho();
+}
+
+function desenharProdutos() {
+  const busca = document.getElementById("campo-busca").value.trim().toLowerCase();
+  const lista = produtos
+    .filter(p => p.representada_id === marcaAtual.id)
+    .filter(p => p.codigo.includes(busca) || p.nome.toLowerCase().includes(busca));
+  document.getElementById("contagem-produtos").textContent = `${lista.length} produtos`;
+  const grade = document.getElementById("grade-produtos");
+  grade.innerHTML = "";
+  lista.forEach(p => {
+    const cartao = document.createElement("div");
+    cartao.className = "cartao-produto";
+    cartao.innerHTML = `
+      <div class="foto">${iconeCaixa}</div>
+      <div class="info">
+        <div class="marca-codigo" style="color:${marcaAtual.cor}">${marcaAtual.nome} · ${p.codigo}</div>
+        <div class="nome-produto">${p.nome}</div>
+        <div class="preco-tabela">${formatarReais(p.preco_tabela)}</div>
+        <div class="preco-cliente">${formatarReais(precoCliente(p))}</div>
+        <div class="impostos">IPI ${formatarPercentual(p.ipi)} · ST ${formatarPercentual(p.st)} · múlt. ${p.multiplo}</div>
+        <div class="comprar"></div>
+      </div>`;
+    const campo = document.createElement("input");
+    campo.type = "number";
+    campo.min = p.multiplo;
+    campo.step = p.multiplo;
+    campo.className = "campo-qtd";
+    const botao = document.createElement("button");
+    botao.textContent = "Adicionar";
+    botao.addEventListener("click", () => adicionar(p, campo));
+    cartao.querySelector(".comprar").append(campo, botao);
+    grade.appendChild(cartao);
+  });
 }
 
 function adicionar(p, campo) {
@@ -105,6 +134,11 @@ function adicionar(p, campo) {
 function remover(codigo) {
   delete carrinhos[marcaAtual.id][codigo];
   mostrarCarrinho();
+}
+
+function atualizarContador() {
+  const itens = Object.values(carrinhos).reduce((soma, carrinho) => soma + Object.keys(carrinho).length, 0);
+  document.getElementById("contador-orcamento").textContent = itens;
 }
 
 function mostrarCarrinho() {
@@ -126,6 +160,7 @@ function mostrarCarrinho() {
   });
   document.getElementById("total-carrinho").textContent = formatarReais(total);
   document.getElementById("secao-carrinho").hidden = Object.keys(carrinho).length === 0;
+  atualizarContador();
 }
 
 function enviar() {
@@ -136,9 +171,20 @@ function enviar() {
   aviso.hidden = false;
 }
 
+function irParaOrcamento() {
+  const secao = document.getElementById("secao-carrinho");
+  if (!secao.hidden) secao.scrollIntoView({ behavior: "smooth" });
+}
+
 document.getElementById("form-login").addEventListener("submit", entrar);
 document.getElementById("botao-sair").addEventListener("click", sair);
 document.getElementById("botao-enviar").addEventListener("click", enviar);
+document.getElementById("botao-orcamentos").addEventListener("click", irParaOrcamento);
+document.getElementById("campo-busca").addEventListener("input", desenharProdutos);
+document.getElementById("botao-olho").addEventListener("click", () => {
+  const campo = document.getElementById("senha");
+  campo.type = campo.type === "password" ? "text" : "password";
+});
 
 Promise.all([
   fetch("dados/representadas.json").then(r => r.json()),
