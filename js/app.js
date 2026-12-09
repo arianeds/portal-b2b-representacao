@@ -98,7 +98,7 @@ function desenharProdutos() {
     const cartao = document.createElement("div");
     cartao.className = "cartao-produto";
     cartao.innerHTML = `
-      <div class="foto">${iconeCaixa}</div>
+      <div class="foto"><img src="img/produtos/${p.codigo}.svg" alt="${p.nome}"></div>
       <div class="info">
         <div class="marca-codigo" style="color:${marcaAtual.cor}">${marcaAtual.nome} · ${p.codigo}</div>
         <div class="nome-produto">${p.nome}</div>
